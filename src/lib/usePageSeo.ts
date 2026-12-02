@@ -6,7 +6,7 @@ interface PageSeoOptions {
   path: string;
 }
 
-const BASE_URL = 'https://hazimbashir.dev';
+const BASE_URL = 'https://officialhazim42.github.io/hazim-bashir-portfolio';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

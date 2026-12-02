@@ -1,5 +1,6 @@
 import { Building2, Compass, Cpu, MapPin, ShieldCheck } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolio';
+import { assetUrl } from '../../lib/assetUrl';
 import { AnimatedPersonalName } from '../AnimatedPersonalName';
 
 export function AboutSection() {
@@ -21,7 +22,7 @@ export function AboutSection() {
             <div className="glass-surface overflow-hidden rounded-3xl p-4">
               <div className="relative aspect-[4/4.2] overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10">
                 <img
-                  src="/images/hazim-profile.jpg"
+                  src={assetUrl('images/hazim-profile.jpg')}
                   alt="Hazim Bashir Faqeer portrait"
                   loading="lazy"
                   className="h-full w-full object-cover object-top"

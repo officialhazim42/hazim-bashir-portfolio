@@ -29,7 +29,9 @@ function AppShell() {
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    const isHome = window.location.pathname === '/' || window.location.pathname === '';
+    const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+    const p = window.location.pathname;
+    const isHome = p === '/' || p === '' || (base !== '' && (p === base || p === `${base}/`));
     return isHome && !sessionStorage.getItem('hazim-intro-seen');
   });
 

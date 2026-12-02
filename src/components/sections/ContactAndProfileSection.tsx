@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { PERSONAL_INFO } from '../../data/portfolio';
+import { assetUrl } from '../../lib/assetUrl';
 import { AnimatedPersonalName } from '../AnimatedPersonalName';
 import { GithubIcon, InstagramIcon } from '../BrandIcons';
 import { MagneticButton } from '../MagneticButton';
@@ -108,7 +109,7 @@ export function ContactAndProfileSection() {
                   />
                   <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-slate-900/15 bg-slate-100 p-0.5 ring-1 ring-white/20 transition-all duration-500 group-hover/photo:border-sky-400/60 dark:border-white/20 dark:bg-[#0b0d14]">
                     <img
-                      src="/images/hazim-profile.jpg"
+                      src={assetUrl('images/hazim-profile.jpg')}
                       alt="Hazim Bashir Faqeer"
                       className="h-full w-full rounded-[14px] object-cover object-top transition-transform duration-500 group-hover/photo:scale-[1.05]"
                     />

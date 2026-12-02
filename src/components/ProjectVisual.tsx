@@ -1,4 +1,5 @@
 import type { ProjectItem } from '../data/portfolio';
+import { assetUrl } from '../lib/assetUrl';
 
 interface ProjectVisualProps {
   project: ProjectItem;
@@ -11,7 +12,7 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
       className={`relative h-full w-full overflow-hidden bg-[#0a0c12] ${className}`}
     >
       <img
-        src={project.image}
+        src={assetUrl(project.image)}
         alt={project.imageAlt}
         loading="lazy"
         decoding="async"

@@ -3,6 +3,7 @@ import { FastForward, Volume2, VolumeX } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { assetUrl } from '../lib/assetUrl';
 import {
   createIntroAudioController,
   INTRO_DURATION_SEC,
@@ -340,7 +341,7 @@ export function CinematicIntro({ onComplete, userInitiated = false }: CinematicI
         portraitGroup.add(matMesh);
 
         const texLoader = new THREE.TextureLoader();
-        const photoTex = texLoader.load('/images/hazim-profile.jpg');
+        const photoTex = texLoader.load(assetUrl('images/hazim-profile.jpg'));
         photoTex.colorSpace = THREE.SRGBColorSpace;
         const photoGeo = new THREE.PlaneGeometry(2.12, 2.52);
         const photoMat = new THREE.MeshStandardMaterial({
@@ -659,7 +660,7 @@ export function CinematicIntro({ onComplete, userInitiated = false }: CinematicI
           {/* Mid Layer: Brushed Metallic Silver & Obsidian Portrait Frame */}
           <div className="relative h-64 w-52 overflow-hidden rounded-[26px] border border-white/25 bg-[#090d16] p-1.5 shadow-[0_28px_70px_rgba(0,0,0,0.85)] sm:h-80 sm:w-64">
             <img
-              src="/images/hazim-profile.jpg"
+              src={assetUrl('images/hazim-profile.jpg')}
               alt="Hazim Bashir Faqeer"
               className="h-full w-full rounded-[20px] object-cover object-top"
             />

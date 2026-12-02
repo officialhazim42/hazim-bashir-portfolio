@@ -1,4 +1,6 @@
-export const INTRO_AUDIO_SRC = '/audio/samplecut-sample-0m59s-1m16s.mp3';
+import { assetUrl } from './assetUrl';
+
+export const INTRO_AUDIO_SRC = assetUrl('audio/samplecut-sample-0m59s-1m16s.mp3');
 export const INTRO_DURATION_SEC = 16.9;
 
 export interface IntroAudioController {

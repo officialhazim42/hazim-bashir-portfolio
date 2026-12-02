@@ -5,6 +5,7 @@ import {
   PERSONAL_INFO,
   type GitHubRepoSummary,
 } from '../../data/portfolio';
+import { assetUrl } from '../../lib/assetUrl';
 import { AnimatedPersonalName } from '../AnimatedPersonalName';
 import { GithubIcon } from '../BrandIcons';
 
@@ -121,10 +122,10 @@ export function GitHubActivitySection() {
 
                 <div className="mt-6 flex items-center gap-4">
                   <img
-                    src={profile?.avatar_url ?? '/images/hazim-profile.jpg'}
+                    src={profile?.avatar_url ?? assetUrl('images/hazim-profile.jpg')}
                     alt="Hazim Bashir Faqeer GitHub avatar"
                     onError={(e) => {
-                      e.currentTarget.src = '/images/hazim-profile.jpg';
+                      e.currentTarget.src = assetUrl('images/hazim-profile.jpg');
                     }}
                     className="h-16 w-16 rounded-2xl border border-slate-900/10 object-cover dark:border-white/15"
                   />

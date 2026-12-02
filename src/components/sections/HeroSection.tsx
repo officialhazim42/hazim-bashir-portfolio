@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { PERSONAL_INFO } from '../../data/portfolio';
+import { assetUrl } from '../../lib/assetUrl';
 import { Link } from '../../lib/router';
 import { AnimatedPersonalName } from '../AnimatedPersonalName';
 import { GithubIcon, InstagramIcon } from '../BrandIcons';
@@ -226,7 +227,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 {/* Profile Portrait */}
                 <div className="relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-slate-900/10 bg-slate-100 dark:border-white/10 dark:bg-[#0b0d14]">
                   <img
-                    src="/images/hazim-profile.jpg"
+                    src={assetUrl('images/hazim-profile.jpg')}
                     alt="Hazim Bashir Faqeer — Android Developer and Software Creator"
                     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />

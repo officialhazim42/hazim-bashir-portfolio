@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hazimbashir.dev/sitemap.xml
+Sitemap: https://officialhazim42.github.io/hazim-bashir-portfolio/sitemap.xml

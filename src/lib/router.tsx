@@ -19,30 +19,43 @@ const RouterContext = createContext<RouterContextValue>({
   navigate: () => {},
 });
 
-function normalizePath(path: string): string {
-  if (!path || path === '/') return '/';
-  const cleaned = path.replace(/\/+$/, '');
+export const BASENAME = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+function stripBasename(rawPath: string): string {
+  let p = rawPath || '/';
+  if (BASENAME && (p === BASENAME || p.startsWith(`${BASENAME}/`))) {
+    p = p.slice(BASENAME.length) || '/';
+  }
+  if (!p || p === '/') return '/';
+  const cleaned = p.replace(/\/+$/, '');
   return cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+}
+
+export function withBasename(appPath: string): string {
+  const norm = appPath === '/' ? '/' : appPath.replace(/\/+$/, '');
+  if (!BASENAME) return norm;
+  return norm === '/' ? `${BASENAME}/` : `${BASENAME}${norm}`;
 }
 
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [pathname, setPathname] = useState<string>(() => {
     if (typeof window === 'undefined') return '/';
-    return normalizePath(window.location.pathname);
+    return stripBasename(window.location.pathname);
   });
 
   const navigate = useCallback((to: string) => {
-    const nextPath = normalizePath(to);
-    if (nextPath !== normalizePath(window.location.pathname)) {
-      window.history.pushState({}, '', nextPath);
-      setPathname(nextPath);
+    const nextAppPath = stripBasename(to);
+    const nextFullPath = withBasename(nextAppPath);
+    if (nextFullPath !== window.location.pathname) {
+      window.history.pushState({}, '', nextFullPath);
     }
+    setPathname(nextAppPath);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   useEffect(() => {
     const handlePopState = () => {
-      setPathname(normalizePath(window.location.pathname));
+      setPathname(stripBasename(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', handlePopState);
@@ -66,6 +79,7 @@ interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 
 export function Link({ to, onClick, children, ...props }: LinkProps) {
   const { navigate } = useRouter();
+  const href = withBasename(to);
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -86,7 +100,7 @@ export function Link({ to, onClick, children, ...props }: LinkProps) {
   };
 
   return (
-    <a href={to} onClick={handleClick} {...props}>
+    <a href={href} onClick={handleClick} {...props}>
       {children}
     </a>
   );
