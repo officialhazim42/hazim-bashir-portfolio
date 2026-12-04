@@ -6,7 +6,10 @@ interface PageSeoOptions {
   path: string;
 }
 
-const BASE_URL = 'https://officialhazim42.github.io/hazim-bashir-portfolio';
+const BASE_URL =
+  import.meta.env.BASE_URL === '/'
+    ? 'https://haxim.vercel.app'
+    : 'https://officialhazim42.github.io/hazim-bashir-portfolio';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);

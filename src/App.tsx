@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CinematicIntro } from './components/CinematicIntro';
 import { CustomCursor } from './components/CustomCursor';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { Preloader } from './components/Preloader';
@@ -143,9 +144,11 @@ function AppShell() {
 
 export function App() {
   return (
-    <RouterProvider>
-      <AppShell />
-    </RouterProvider>
+    <ErrorBoundary>
+      <RouterProvider>
+        <AppShell />
+      </RouterProvider>
+    </ErrorBoundary>
   );
 }
 
