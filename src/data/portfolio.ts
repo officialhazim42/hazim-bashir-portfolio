@@ -38,6 +38,7 @@ export interface ProjectItem {
   techStack: string[];
   liveUrl?: string;
   extraUrls?: Array<{ label: string; url: string }>;
+  githubUrl?: string;
   socialLinks?: ProjectSocialLink[];
   role?: string;
   tagline?: string;
@@ -499,29 +500,31 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'text-to-audio-converter',
     number: '13',
-    title: 'TEXT-TO-AUDIO CONVERTER',
-    subtitle: 'Lightweight Browser Speech Synthesis Utility',
-    categoryLabel: 'Web Utility / Experiment',
+    title: 'VOICECRAFTX (TEXT-TO-AUDIO CONVERTER)',
+    subtitle: 'Client-Side Text-to-Speech Studio & Audio Exporter',
+    categoryLabel: 'Audio Utilities / Web Application',
     description:
-      'A lightweight browser-based text-to-audio conversion utility built with HTML, CSS, and JavaScript.',
+      'A privacy-first, 100% client-side text-to-speech studio that converts text and .txt scripts into natural speech with speed/pitch controls, live word highlighting, voice library, batch queue, and WAV/MP3/WebM export.',
     longDescription:
-      'An accessible web experiment exploring browser speech synthesis for instant text-to-audio playback.',
+      'VoiceCraftX (Text-to-Audio Converter) is an accessible, zero-account browser text-to-speech studio powered by the Web Speech API and client-side audio encoding. Users can write or import .txt scripts, customize speed and pitch, follow live word highlighting in Reading Mode, manage a searchable Voice Library, run a Batch Queue, and export audio directly to WAV, MP3, or WebM.',
     problem:
-      'Users often need a quick, no-install way to listen to written text for proofreading or accessibility.',
+      'Converting written text or scripts into downloadable audio files often requires paid cloud TTS subscriptions or uploading private text to third-party servers.',
     solution:
-      'Implemented a clean HTML/CSS/JS interface leveraging browser speech capabilities for immediate audio playback.',
-    statusGroup: 'Experiments',
-    statusBadge: 'GitHub Project',
-    filterCategories: ['Experiments', 'Web Applications'],
-    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Web Speech API'],
+      'Engineered a 100% client-side text-to-speech studio with Web Speech API playback, prosody controls, batch queuing, accessibility features, and local WAV/MP3/WebM export.',
+    statusGroup: 'Live Products',
+    statusBadge: 'Live Product',
+    filterCategories: ['Web Applications', 'Productivity Tools'],
+    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Web Speech API', 'WAV / MP3 / WebM', 'Surge'],
+    liveUrl: 'https://voicecraftx.surge.sh/',
+    githubUrl: 'https://github.com/officialhazim42/Text-to-Audio-Converter',
     highlights: [
-      'Instant in-browser text-to-speech playback',
-      'Lightweight, zero-dependency frontend',
-      'Open-source repository on GitHub',
+      '100% client-side text-to-speech with speed, pitch & live word highlighting',
+      'Voice Library, Batch Queue (.txt import), and Reading Mode',
+      'Direct browser export to WAV, MP3, and WebM formats',
     ],
     accentColor: '#C084FC',
     image: '/images/projects/text-to-audio-cover.png',
-    imageAlt: 'Text-to-Audio Converter visual cover with audio waveform',
+    imageAlt: 'VoiceCraftX live web application for client-side text-to-speech conversion and audio export',
   },
 ];
 

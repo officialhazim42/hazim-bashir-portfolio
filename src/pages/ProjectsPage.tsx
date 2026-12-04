@@ -187,7 +187,7 @@ export function ProjectsPage() {
                     )}
 
                     <a
-                      href={GITHUB_PROFILE_URL}
+                      href={project.githubUrl ?? GITHUB_PROFILE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${project.title} on GitHub`}
