@@ -189,14 +189,18 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     )}
 
                     <a
-                      href={GITHUB_PROFILE_URL}
+                      href={project.githubUrl ?? GITHUB_PROFILE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`View ${project.title} on GitHub`}
+                      aria-label={
+                        !project.liveUrl && project.githubUrl
+                          ? `View ${project.title} source on GitHub`
+                          : `View ${project.title} on GitHub`
+                      }
                       className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-slate-900/10 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-slate-900/25 hover:text-slate-950 dark:border-white/10 dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white"
                     >
                       <GithubIcon className="h-3.5 w-3.5" />
-                      <span>View on GitHub</span>
+                      <span>{!project.liveUrl && project.githubUrl ? 'View Source' : 'View on GitHub'}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </div>

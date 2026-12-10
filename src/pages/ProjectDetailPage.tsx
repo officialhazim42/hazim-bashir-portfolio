@@ -193,7 +193,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               className="inline-flex items-center gap-2 rounded-xl border border-slate-900/15 px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-900/30 hover:text-slate-950 dark:border-white/15 dark:text-slate-200 dark:hover:border-white/30 dark:hover:text-white"
             >
               <GithubIcon className="h-4 w-4" />
-              <span>View on GitHub</span>
+              <span>{!project.liveUrl && project.githubUrl ? 'View Source' : 'View on GitHub'}</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
 
