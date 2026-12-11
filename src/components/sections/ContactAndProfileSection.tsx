@@ -1,7 +1,9 @@
 import {
   AlertCircle,
   Check,
+  CheckCircle2,
   Copy,
+  Loader2,
   Mail,
   MapPin,
   Send,
@@ -14,6 +16,11 @@ import { AnimatedPersonalName } from '../AnimatedPersonalName';
 import { GithubIcon, InstagramIcon } from '../BrandIcons';
 import { MagneticButton } from '../MagneticButton';
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_FALLBACK_KEY = '28a938fb-e49e-4aeb-ace8-bef54a3f37cb';
+
+type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
+
 export function ContactAndProfileSection() {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
@@ -21,9 +28,10 @@ export function ContactAndProfileSection() {
     email: '',
     subject: '',
     message: '',
+    botcheck: false,
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>('idle');
 
   const handleCopyEmail = async () => {
     try {
@@ -52,19 +60,52 @@ export function ContactAndProfileSection() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (formData.botcheck) return;
     if (!validate()) return;
 
-    const mailtoSubject = encodeURIComponent(
-      `[Portfolio] ${formData.subject.trim()} — from ${formData.name.trim()}`
-    );
-    const mailtoBody = encodeURIComponent(
-      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\nMessage:\n${formData.message.trim()}`
-    );
+    setStatus('submitting');
+    try {
+      const accessKey =
+        import.meta.env.VITE_WEB3FORMS_KEY || WEB3FORMS_FALLBACK_KEY;
+      const trimmedName = formData.name.trim();
 
-    window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
-    setSubmitted(true);
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Portfolio Message from ${trimmedName}`,
+          from_name: trimmedName,
+          name: trimmedName,
+          email: formData.email.trim(),
+          topic: formData.subject.trim(),
+          message: formData.message.trim(),
+          botcheck: formData.botcheck,
+        }),
+      });
+
+      const data = (await response.json()) as { success?: boolean };
+      if (!response.ok || !data.success) {
+        throw new Error('Web3Forms submission failed');
+      }
+
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        botcheck: false,
+      });
+      setErrors({});
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -206,13 +247,26 @@ export function ContactAndProfileSection() {
             </div>
           </div>
 
-          {/* Contact Form with Mailto Fallback */}
+          {/* Contact Form via Web3Forms */}
           <div className="reveal lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
               className="glass-surface rounded-3xl p-6 sm:p-8"
             >
+              {/* Hidden Honeypot Field for Spam Protection */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={formData.botcheck}
+                onChange={(e) =>
+                  setFormData((p) => ({ ...p, botcheck: e.target.checked }))
+                }
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -326,31 +380,53 @@ export function ContactAndProfileSection() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <MagneticButton
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+                  disabled={status === 'submitting'}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-65 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>Send Message</span>
+                  {status === 'submitting' ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </MagneticButton>
 
                 <span className="font-mono-tech text-[11px] text-slate-500 dark:text-slate-400">
-                  Opens your default email client via mailto
+                  Direct delivery — no email client needed
                 </span>
               </div>
 
-              {submitted && (
+              {status === 'success' && (
                 <div
                   role="status"
-                  className="mt-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-700 dark:text-emerald-300"
+                  className="mt-5 flex items-start gap-2.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-700 dark:text-emerald-300"
                 >
-                  Your email client has been opened with your message pre-filled. If it didn&apos;t
-                  launch automatically, you can reach me directly at{' '}
-                  <a
-                    href={`mailto:${PERSONAL_INFO.email}`}
-                    className="font-semibold underline"
-                  >
-                    {PERSONAL_INFO.email}
-                  </a>
-                  .
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>Message sent successfully! I&apos;ll get back to you soon.</span>
+                </div>
+              )}
+
+              {status === 'error' && (
+                <div
+                  role="alert"
+                  className="mt-5 flex items-start gap-2.5 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-700 dark:text-rose-300"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    Unable to send message right now. Please email me directly at{' '}
+                    <a
+                      href={`mailto:${PERSONAL_INFO.email}`}
+                      className="font-semibold underline"
+                    >
+                      {PERSONAL_INFO.email}
+                    </a>
+                    .
+                  </span>
                 </div>
               )}
             </form>

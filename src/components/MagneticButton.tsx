@@ -8,6 +8,7 @@ interface MagneticButtonProps {
   target?: string;
   rel?: string;
   type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
   ariaLabel?: string;
   strength?: number;
 }
@@ -20,6 +21,7 @@ export function MagneticButton({
   target,
   rel,
   type = 'button',
+  disabled = false,
   ariaLabel,
   strength = 0.22,
 }: MagneticButtonProps) {
@@ -27,6 +29,7 @@ export function MagneticButton({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (disabled) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
     const el = ref.current;
@@ -66,7 +69,13 @@ export function MagneticButton({
           {children}
         </a>
       ) : (
-        <button type={type} onClick={onClick} aria-label={ariaLabel} className={className}>
+        <button
+          type={type}
+          disabled={disabled}
+          onClick={onClick}
+          aria-label={ariaLabel}
+          className={className}
+        >
           {children}
         </button>
       )}
